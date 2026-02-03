@@ -29,9 +29,64 @@ const communesData = {
         { value: 'ain_oulmene', text: 'عين ولمان' }
     ],
     tebessa: [
-        {value :'tebessa' , text: 'تبسة'},
-        {value :'cheria' , text: 'الشريعة'}
-    ],
+    { value: 'tebessa', text: 'تبسة' },
+    { value: 'cheria', text: 'الشريعة' },
+    { value: 'bir_el_ater', text: 'بئر العاتر' },
+    { value: 'el_aouinet', text: 'العوينات' },
+    { value: 'el_houidjbet', text: 'الحويجبات' },
+    { value: 'el_kouif', text: 'الكويف' },
+    { value: 'morsott', text: 'مرسط' },
+    { value: 'negrine', text: 'نقرين' },
+    { value: 'bir_mokkadem', text: 'بئر مقدم' },
+    { value: 'boukhadra', text: 'بوخضرة' },
+    { value: 'bedjene', text: 'بجن' },
+    { value: 'el_ogla', text: 'العقلة' },
+    { value: 'el_mezeraa', text: 'المزرعة' },
+    { value: 'el_meridj', text: 'المريج' },
+    { value: 'el_ma_labiodh', text: 'الماء الأبيض' },
+    { value: 'fkirina', text: 'فكيرينة' },
+    { value: 'hammamet', text: 'الحمامات' },
+    { value: 'ogla_melh', text: 'العقلة المالحة' },
+    { value: 'saf_saf_el_ouesra', text: 'صفصاف الوسرة' },
+    { value: 'stah_guentis', text: 'سطح قنطيس' },
+    { value: 'telidjene', text: 'تليجان' },
+    { value: 'thlidjene', text: 'ثليجان' },
+    { value: 'um_ali', text: 'أم علي' },
+    { value: 'zuidj', text: 'الزويج' },
+    { value: 'ain_zarga', text: 'عين الزرقاء' },
+    { value: 'boulhaf_dir', text: 'بولحاف الدير' },
+    { value: 'ferkane', text: 'فركان' },
+    { value: 'guorriguer', text: 'قوريقير' }
+],
+souk_ahras: [
+    { value: 'souk_ahras', text: 'سوق أهراس' },
+    { value: 'sedrata', text: 'سدراتة' },
+    { value: 'hanencha', text: 'حنانشة' },
+    { value: 'm_daourouch', text: 'مداوروش' },
+    { value: 'ouled_driss', text: 'أولاد إدريس' },
+    { value: 'bir_bouhouche', text: 'بئر بوحوش' },
+    { value: 'taoura', text: 'تاورة' },
+    { value: 'zouabi', text: 'الزوابي' },
+    { value: 'ouillen', text: 'ويلان' },
+    { value: 'sidi_fredj', text: 'سيدي فرج' },
+    { value: 'khedara', text: 'الخذارة' },
+    { value: 'terraguelt', text: 'ترقالت' },
+    { value: 'merahna', text: 'مراحنا' },
+    { value: 'ouled_moumen', text: 'أولاد مومن' },
+    { value: 'ragouba', text: 'الراقوبة' },
+    { value: 'mechroha', text: 'المشروحة' },
+    { value: 'safl_el_oued', text: 'سافل الواد' },
+    { value: 'ain_soltn', text: 'عين سلطان' },
+    { value: 'ain_zana', text: 'عين الزانة' },
+    { value: 'tifech', text: 'تيفاش' },
+    { value: 'drea', text: 'الدريعة' },
+    { value: 'ouled_driss', text: 'أولاد إدريس' },
+    { value: 'zaarouria', text: 'الزعرورية' },
+    { value: 'bir_bouhouche', text: 'بئر بوحوش' },
+    { value: 'ouled_moumen', text: 'أولاد مومن' }
+]
+
+
 };
 
 // الحصول على العناصر
