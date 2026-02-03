@@ -1,0 +1,267 @@
+/* ============================
+   RESET & BASE STYLES
+   ============================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================
+   CSS VARIABLES FOR THEMING
+   ============================ */
+:root {
+    /* Color Palette - Warm, earthy, sophisticated */
+    --primary-color: #2c5f2d;
+    --primary-dark: #1e4620;
+    --accent-color: #97bf0d;
+    --background: #faf9f6;
+    --surface: #ffffff;
+    --text-primary: #2b2b2b;
+    --text-secondary: #6b6b6b;
+    --border-color: #e0ddd5;
+    --error-color: #c94040;
+    --shadow-sm: 0 2px 8px rgba(44, 95, 45, 0.08);
+    --shadow-md: 0 4px 16px rgba(44, 95, 45, 0.12);
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+/* ============================
+   BODY & CONTAINER
+   ============================ */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    
+    /* Subtle background texture */
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(151, 191, 13, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(44, 95, 45, 0.03) 0%, transparent 50%);
+}
+
+/* ============================
+   FORM CONTAINER
+   ============================ */
+.form-container {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-xl);
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid var(--border-color);
+    
+    /* Subtle top accent */
+    border-top: 4px solid var(--primary-color);
+}
+
+/* ============================
+   HEADER
+   ============================ */
+.form-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: -0.5px;
+}
+
+.form-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* ============================
+   FORM ELEMENTS
+   ============================ */
+.form-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Form Group - Individual Field Container */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+/* Label Styling */
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Required Indicator */
+.required {
+    color: var(--error-color);
+    font-size: 0.85rem;
+}
+
+/* Input Field Styling */
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Input Placeholder */
+input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+/* Input Focus State */
+input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.1);
+    background: var(--surface);
+}
+
+/* Input Hover State */
+input:hover:not(:focus) {
+    border-color: #c5c2b8;
+}
+
+/* Input Invalid State (HTML5 Validation) */
+input:invalid:not(:placeholder-shown):not(:focus) {
+    border-color: var(--error-color);
+}
+
+/* Input Valid State */
+input:valid:not(:placeholder-shown) {
+    border-color: var(--accent-color);
+}
+
+/* ============================
+   SUBMIT BUTTON
+   ============================ */
+.submit-button {
+    width: 100%;
+    padding: 1rem 2rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #ffffff;
+    background: var(--primary-color);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: var(--spacing-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Button Hover State */
+.submit-button:hover {
+    background: var(--primary-dark);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+/* Button Active State */
+.submit-button:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Button Focus State */
+.submit-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.2);
+}
+
+/* ============================
+   RESPONSIVE DESIGN
+   ============================ */
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+    .form-container {
+        padding: var(--spacing-lg);
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+    }
+
+    .form-subtitle {
+        font-size: 0.875rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+        padding: 0.75rem 0.875rem;
+        font-size: 0.95rem;
+    }
+
+    .submit-button {
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Tablets and Larger */
+@media (min-width: 768px) {
+    body {
+        padding: var(--spacing-xl);
+    }
+}
+
+/* ============================
+   ACCESSIBILITY ENHANCEMENTS
+   ============================ */
+
+/* Focus visible for keyboard navigation */
+*:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
