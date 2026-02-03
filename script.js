@@ -27,7 +27,11 @@ const communesData = {
         { value: 'ain_azel', text: 'عين أزال' },
         { value: 'bougaa', text: 'بوقاعة' },
         { value: 'ain_oulmene', text: 'عين ولمان' }
-    ]
+    ],
+    tebessa: [
+        {value :'tebessa' , text: 'تبسة'},
+        {value :'cheria' , text: 'الشريعة'}
+    ],
 };
 
 // الحصول على العناصر
