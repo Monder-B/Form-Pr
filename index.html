@@ -1,110 +1,116 @@
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>نموذج التسجيل</title>
-    
-    <!-- External CSS Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- ============================
-         MAIN FORM CONTAINER
-         ============================ -->
-    <div class="form-container">
-        
-        <!-- Form Header -->
-        <div class="form-header">
-            <h1 class="form-title">نموذج التسجيل</h1>
-            <p class="form-subtitle">يرجى ملء البيانات المطلوبة أدناه</p>
+    <div class="container">
+        <div class="header">
+            <h1>نموذج التسجيل</h1>
+            <p>يرجى ملء جميع الحقول المطلوبة بدقة</p>
         </div>
 
-        <!-- Main Form -->
-        <form class="form-content" method="POST" action="https://hook.eu1.make.com/jehniumnp7b2h1bol1p98f5oqtaz9c5s">
-            
-            <!-- First Name Field -->
-            <div class="form-group">
-                <label for="firstName">
-                    الاسم الأول
-                    <span class="required">*</span>
-                </label>
-                <input 
-                    type="text" 
-                    id="firstName" 
-                    name="firstName" 
-                    placeholder="أدخل اسمك الأول" 
-                    required 
-                    aria-required="true"
-                    autocomplete="given-name"
-                />
+        <div id="successMessage" class="success-message">
+            تم إرسال البيانات بنجاح! شكراً لتسجيلك.
+        </div>
+
+        <div id="errorMessage" class="error-message">
+            حدث خطأ أثناء إرسال البيانات. يرجى المحاولة مرة أخرى.
+        </div>
+
+        <form id="registrationForm">
+            <div class="row">
+                <div class="form-group">
+                    <label for="firstName">
+                        <span class="required">*</span>
+                        الاسم الأول
+                    </label>
+                    <input 
+                        type="text" 
+                        id="firstName" 
+                        name="firstName" 
+                        required 
+                        placeholder="أدخل الاسم الأول"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">
+                        <span class="required">*</span>
+                        الاسم الأخير
+                    </label>
+                    <input 
+                        type="text" 
+                        id="lastName" 
+                        name="lastName" 
+                        required 
+                        placeholder="أدخل الاسم الأخير"
+                    >
+                </div>
             </div>
 
-            <!-- Last Name Field -->
-            <div class="form-group">
-                <label for="lastName">
-                    الاسم الأخير
-                    <span class="required">*</span>
-                </label>
-                <input 
-                    type="text" 
-                    id="lastName" 
-                    name="lastName" 
-                    placeholder="أدخل اسمك الأخير" 
-                    required 
-                    aria-required="true"
-                    autocomplete="family-name"
-                />
-            </div>
-
-            <!-- Email Field -->
             <div class="form-group">
                 <label for="email">
-                    البريد الإلكتروني
                     <span class="required">*</span>
+                    البريد الإلكتروني
                 </label>
                 <input 
                     type="email" 
                     id="email" 
                     name="email" 
-                    placeholder="example@domain.com" 
                     required 
-                    aria-required="true"
-                    autocomplete="email"
-                />
+                    placeholder="example@email.com"
+                >
             </div>
 
-            <!-- Phone Number Field (Optional) -->
             <div class="form-group">
-                <label for="phoneNumber">
-                    رقم الهاتف
-                    <span style="color: var(--text-secondary); font-weight: 400; font-size: 0.85rem;">(اختياري)</span>
+                <label for="phone">
+                    رقم الهاتف (اختياري)
                 </label>
                 <input 
                     type="tel" 
-                    id="phoneNumber" 
-                    name="phoneNumber" 
-                    placeholder="+213 555 123 456" 
-                    autocomplete="tel"
-                />
+                    id="phone" 
+                    name="phone" 
+                    placeholder="0555123456"
+                >
             </div>
-            <input type="hidden" id="clientIp" name="clientIp">
 
-            <!-- Submit Button -->
-            <button type="submit" class="submit-button">
-                إرسال النموذج
+            <div class="form-group">
+                <label for="wilaya">
+                    <span class="required">*</span>
+                    الولاية
+                </label>
+                <select id="wilaya" name="wilaya" required>
+                    <option value="">-- اختر الولاية --</option>
+                    <option value="alger">الجزائر</option>
+                    <option value="oran">وهران</option>
+                    <option value="constantine">قسنطينة</option>
+                    <option value="setif">سطيف</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="commune">
+                    <span class="required">*</span>
+                    البلدية
+                </label>
+                <select id="commune" name="commune" required disabled>
+                    <option value="">-- اختر الولاية أولاً --</option>
+                </select>
+            </div>
+
+            <!-- Hidden input for IP address -->
+            <input type="hidden" id="ipAddress" name="ipAddress">
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                إرسال البيانات
             </button>
         </form>
     </div>
 
-    <script>
-        fetch('https://api.ipify.org?format=json')
-  .then(res => res.json())
-  .then(data => {
-      document.getElementById('clientIp').value = data.ip;
-  });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>

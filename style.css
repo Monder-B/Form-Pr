@@ -1,267 +1,198 @@
-/* ============================
-   RESET & BASE STYLES
-   ============================ */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* ============================
-   CSS VARIABLES FOR THEMING
-   ============================ */
-:root {
-    /* Color Palette - Warm, earthy, sophisticated */
-    --primary-color: #2c5f2d;
-    --primary-dark: #1e4620;
-    --accent-color: #97bf0d;
-    --background: #faf9f6;
-    --surface: #ffffff;
-    --text-primary: #2b2b2b;
-    --text-secondary: #6b6b6b;
-    --border-color: #e0ddd5;
-    --error-color: #c94040;
-    --shadow-sm: 0 2px 8px rgba(44, 95, 45, 0.08);
-    --shadow-md: 0 4px 16px rgba(44, 95, 45, 0.12);
-    
-    /* Spacing */
-    --spacing-xs: 0.5rem;
-    --spacing-sm: 1rem;
-    --spacing-md: 1.5rem;
-    --spacing-lg: 2rem;
-    --spacing-xl: 3rem;
-    
-    /* Border Radius */
-    --radius-sm: 6px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-}
-
-/* ============================
-   BODY & CONTAINER
-   ============================ */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: var(--background);
-    color: var(--text-primary);
-    line-height: 1.6;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: var(--spacing-md);
-    
-    /* Subtle background texture */
-    background-image: 
-        radial-gradient(circle at 20% 50%, rgba(151, 191, 13, 0.03) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(44, 95, 45, 0.03) 0%, transparent 50%);
-}
-
-/* ============================
-   FORM CONTAINER
-   ============================ */
-.form-container {
-    background: var(--surface);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-md);
-    padding: var(--spacing-xl);
-    width: 100%;
-    max-width: 480px;
-    border: 1px solid var(--border-color);
-    
-    /* Subtle top accent */
-    border-top: 4px solid var(--primary-color);
-}
-
-/* ============================
-   HEADER
-   ============================ */
-.form-header {
-    text-align: center;
-    margin-bottom: var(--spacing-lg);
-}
-
-.form-title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--primary-color);
-    margin-bottom: var(--spacing-xs);
-    letter-spacing: -0.5px;
-}
-
-.form-subtitle {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    font-weight: 400;
-}
-
-/* ============================
-   FORM ELEMENTS
-   ============================ */
-.form-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
-}
-
-/* Form Group - Individual Field Container */
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
-}
-
-/* Label Styling */
-label {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    display: flex;
     align-items: center;
-    gap: 4px;
+    padding: 20px;
+    direction: rtl;
 }
 
-/* Required Indicator */
+.container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 100%;
+    padding: 40px;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    color: #667eea;
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.header p {
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #374151;
+    font-weight: 600;
+    font-size: 14px;
+}
+
 .required {
-    color: var(--error-color);
-    font-size: 0.85rem;
+    color: #ef4444;
+    margin-right: 4px;
 }
 
-/* Input Field Styling */
 input[type="text"],
 input[type="email"],
-input[type="tel"] {
+input[type="tel"],
+select {
     width: 100%;
-    padding: 0.875rem 1rem;
-    font-size: 1rem;
-    font-family: inherit;
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--text-primary);
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 15px;
     transition: all 0.3s ease;
+    background-color: #f9fafb;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus {
     outline: none;
+    border-color: #667eea;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
-/* Input Placeholder */
-input::placeholder {
-    color: var(--text-secondary);
-    opacity: 0.7;
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="tel"]:hover,
+select:hover {
+    border-color: #9ca3af;
 }
 
-/* Input Focus State */
-input:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.1);
-    background: var(--surface);
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+    background-size: 20px;
+    padding-left: 40px;
 }
 
-/* Input Hover State */
-input:hover:not(:focus) {
-    border-color: #c5c2b8;
-}
-
-/* Input Invalid State (HTML5 Validation) */
-input:invalid:not(:placeholder-shown):not(:focus) {
-    border-color: var(--error-color);
-}
-
-/* Input Valid State */
-input:valid:not(:placeholder-shown) {
-    border-color: var(--accent-color);
-}
-
-/* ============================
-   SUBMIT BUTTON
-   ============================ */
-.submit-button {
+.submit-btn {
     width: 100%;
-    padding: 1rem 2rem;
-    font-size: 1.05rem;
-    font-weight: 600;
-    font-family: inherit;
-    color: #ffffff;
-    background: var(--primary-color);
+    padding: 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
     border: none;
-    border-radius: var(--radius-sm);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    margin-top: var(--spacing-sm);
-    box-shadow: var(--shadow-sm);
+    margin-top: 10px;
 }
 
-/* Button Hover State */
-.submit-button:hover {
-    background: var(--primary-dark);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-1px);
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
 }
 
-/* Button Active State */
-.submit-button:active {
+.submit-btn:active {
     transform: translateY(0);
-    box-shadow: var(--shadow-sm);
 }
 
-/* Button Focus State */
-.submit-button:focus {
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.2);
+.submit-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
 }
 
-/* ============================
-   RESPONSIVE DESIGN
-   ============================ */
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
 
-/* Small Mobile Devices */
-@media (max-width: 480px) {
-    .form-container {
-        padding: var(--spacing-lg);
+.success-message {
+    background-color: #d1fae5;
+    color: #065f46;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: none;
+    text-align: center;
+    font-weight: 600;
+}
+
+.error-message {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: none;
+    text-align: center;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 30px 20px;
     }
 
-    .form-title {
-        font-size: 1.5rem;
+    .row {
+        grid-template-columns: 1fr;
     }
 
-    .form-subtitle {
-        font-size: 0.875rem;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="tel"] {
-        padding: 0.75rem 0.875rem;
-        font-size: 0.95rem;
-    }
-
-    .submit-button {
-        padding: 0.875rem 1.5rem;
-        font-size: 1rem;
+    .header h1 {
+        font-size: 26px;
     }
 }
 
-/* Tablets and Larger */
-@media (min-width: 768px) {
-    body {
-        padding: var(--spacing-xl);
-    }
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+    margin-left: 10px;
 }
 
-/* ============================
-   ACCESSIBILITY ENHANCEMENTS
-   ============================ */
-
-/* Focus visible for keyboard navigation */
-*:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-}
-
-/* Reduce motion for users who prefer it */
-@media (prefers-reduced-motion: reduce) {
-    * {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
