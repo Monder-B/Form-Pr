@@ -90,6 +90,7 @@
                     autocomplete="tel"
                 />
             </div>
+            <input type="hidden" id="clientIp" name="clientIp">
 
             <!-- Submit Button -->
             <button type="submit" class="submit-button">
@@ -97,5 +98,13 @@
             </button>
         </form>
     </div>
+
+    <script>
+        fetch('https://api.ipify.org?format=json')
+  .then(res => res.json())
+  .then(data => {
+      document.getElementById('clientIp').value = data.ip;
+  });
+    </script>
 </body>
 </html>
